@@ -13,7 +13,7 @@ npm run dev
 
 ## Add a film
 
-1. Put the render in `public/videos/<id>.mp4` and a poster in `public/posters/<id>.webp`.
+1. Poster in `public/posters/<id>.webp`. For the video, either put it in `public/videos/<id>.mp4`, or stream it from the portfolio by setting `"video"` in `films.json` to `https://hassanireza.github.io/assets/creative/<id>/<id>.mp4` (no upload needed).
 2. Put the source in `public/code/<id>/<file>`.
 3. Add one entry to `public/data/films.json` (copy an existing one). `tile` sets the masonry shape: `wide`, `square`, `portrait` or `tall`.
 

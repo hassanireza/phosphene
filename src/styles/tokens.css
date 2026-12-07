@@ -1,0 +1,32 @@
+:root {
+  /* Abyssal Liturgy, carried over from hassanireza.github.io */
+  --bg: #08090b;
+  --bg-2: #0d1013;
+  --bg-3: #12161a;
+  --surface: rgba(214, 219, 222, 0.035);
+  --border: rgba(214, 219, 222, 0.08);
+  --border-hover: rgba(214, 219, 222, 0.22);
+
+  --text: #e6e3da;
+  --text-2: #9aa3a8;
+  --text-3: #7f8589;
+
+  --accent: #7c8891;
+  --accent-bright: #c9cfd2;
+
+  /* Dispersion fire: glitch fringes and focus only, never body fills. */
+  --fire-cyan: #6ee8ff;
+  --fire-violet: #b096ff;
+  --fire-rose: #ff96d6;
+  --fire-amber: #ffd68c;
+
+  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-body: "Jost", "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-liturgy: cubic-bezier(0.16, 0.4, 0.15, 1);
+
+  --gutter: clamp(16px, 4.6vw, 56px);
+  --bar-h: 56px;
+}

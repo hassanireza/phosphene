@@ -34,6 +34,9 @@ export function Reel() {
 
   return (
     <section className="reel" id="reel" aria-labelledby="reel-title">
+      <p className="reel__eyebrow mono" aria-hidden="true">
+        Selected renders / {MathUtil.pad2(catalog.size)} films
+      </p>
       <div className="reel__head">
         <h2 className="reel__title" id="reel-title">
           The <em>Reel</em>

@@ -1,6 +1,48 @@
 {
   "films": [
     {
+      "id": "theory-gambit-editorial",
+      "title": "Theory Gambit",
+      "subtitle": "The Editorial Cut",
+      "year": 2026,
+      "blurb": "A game theory course told in glitch-editorial type, cut to every beat of a 136 BPM track.",
+      "duration": "1:25",
+      "width": 1280,
+      "height": 720,
+      "tile": "wide",
+      "focus": 50,
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Kinetic type",
+        "Glitch"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "1280 x 720, 30 fps, 84.7 s"
+        },
+        {
+          "label": "Tempo",
+          "value": "136 BPM, 48 bars, every cut on a beat"
+        },
+        {
+          "label": "Stack",
+          "value": "Canvas 2D, Playwright, Python, FFmpeg"
+        }
+      ],
+      "run": "python render.py --video out/theory-gambit-promo.mp4 --chunks 2",
+      "poster": "posters/theory-gambit-editorial.webp",
+      "video": "videos/theory-gambit-editorial.mp4",
+      "preview": "videos/theory-gambit-editorial-preview.mp4",
+      "code": {
+        "src": "code/theory-gambit-editorial/scenes.js",
+        "filename": "scenes.js",
+        "language": "javascript"
+      },
+      "fps": 30
+    },
+    {
       "id": "noctiluca-promo",
       "title": "Noctiluca",
       "subtitle": "The Dive",

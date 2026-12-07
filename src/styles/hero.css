@@ -46,7 +46,7 @@
   font-size: clamp(6.2rem, 39vw, 19rem);
   line-height: 0.78;
   letter-spacing: -0.035em;
-  margin: 0 -0.05em;
+  margin: 0;
   user-select: none;
 }
 .hero__line {
@@ -54,7 +54,9 @@
 }
 .hero__line--b {
   text-align: right;
-  margin-right: -0.08em;
+  /* Safe space: the outline word and its spectral fringes stay inside the
+     gutter instead of bleeding off the right edge. */
+  padding-right: 0.09em;
   margin-top: 0.02em;
 }
 
@@ -222,16 +224,19 @@
 
 /* Manifesto */
 .manifesto {
-  padding: clamp(96px, 22vh, 220px) var(--gutter);
+  padding: clamp(56px, 10vh, 112px) var(--gutter) clamp(64px, 11vh, 128px);
 }
 .manifesto__text {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(2.4rem, 10.5vw, 6.4rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  max-width: 16ch;
+  font-size: clamp(2.3rem, 9.6vw, 6rem);
+  /* Cormorant italic has tall ascenders and deep descenders; 1 was colliding. */
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  word-spacing: 0.06em;
+  max-width: 17ch;
+  text-wrap: balance;
 }
 .manifesto__w {
   color: rgba(230, 227, 218, 0.16);
@@ -241,14 +246,20 @@
   color: var(--text);
 }
 .manifesto__note {
-  margin-top: 2.4rem;
+  margin-top: clamp(2.2rem, 5vh, 3.2rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+  width: fit-content;
+  max-width: 100%;
   font-size: 0.66rem;
   letter-spacing: 0.3em;
+  line-height: 1.8;
   color: var(--text-3);
 }
 @media (min-width: 900px) {
   .manifesto__text {
     max-width: 18ch;
+    line-height: 1.22;
     margin-left: 12vw;
   }
   .manifesto__note {

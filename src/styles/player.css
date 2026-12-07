@@ -1,0 +1,232 @@
+.pbtn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  color: var(--text);
+  border-radius: 2px;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.pbtn:hover {
+  background: rgba(230, 227, 218, 0.1);
+}
+.pbtn:active {
+  background: rgba(230, 227, 218, 0.2);
+}
+.pbtn[aria-pressed="true"] {
+  color: var(--fire-cyan);
+}
+.pbtn--lg {
+  min-width: 48px;
+  height: 48px;
+}
+.pbtn--text {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  min-width: 48px;
+}
+
+.player {
+  position: relative;
+  width: min(100%, calc(var(--stage-max-h, 62dvh) * var(--ar)));
+  aspect-ratio: var(--ar);
+  background: #000;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.player__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.player__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+.player[data-fullscreen="true"] {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.player[data-fullscreen="true"] .player__video {
+  object-fit: contain;
+}
+.player[data-chrome="false"] {
+  cursor: none;
+}
+
+.player__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(230, 227, 218, 0.45);
+  border-radius: 50%;
+  background: rgba(8, 9, 11, 0.4);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.5s var(--ease-liturgy);
+}
+.player__center::before,
+.player__center::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  opacity: 0.7;
+}
+.player__center::before {
+  border-color: var(--fire-cyan);
+  transform: translateX(-3px);
+  clip-path: inset(0 50% 0 0);
+}
+.player__center::after {
+  border-color: var(--fire-rose);
+  transform: translateX(3px);
+  clip-path: inset(0 0 0 50%);
+}
+.player[data-chrome="true"][data-playing="false"] .player__center {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.player__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 6px calc(2px + env(safe-area-inset-bottom) * 0);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.5s var(--ease-liturgy);
+}
+.player[data-chrome="true"] .player__bar {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.player__row {
+  display: flex;
+  align-items: center;
+}
+.player__spacer {
+  flex: 1;
+}
+.time {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.time__sep {
+  color: var(--text-3);
+}
+
+.scrub {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+.scrub__track {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  background: rgba(230, 227, 218, 0.22);
+  transition: height 0.2s var(--ease);
+  --p: 0;
+}
+.scrub:hover .scrub__track,
+.scrub:active .scrub__track {
+  height: 5px;
+}
+.scrub__buffer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(230, 227, 218, 0.28);
+}
+.scrub__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--fire-cyan), var(--text) 60%, var(--fire-rose));
+}
+.scrub__thumb {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: var(--text);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px rgba(110, 232, 255, 0.2);
+  transition: transform 0.2s var(--ease);
+}
+.scrub:active .scrub__thumb {
+  transform: rotate(45deg) scale(1.5);
+}
+
+.player__skip {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 22%;
+  margin-top: -28px;
+  pointer-events: none;
+  animation: skip 0.52s var(--ease-liturgy) both;
+}
+.player__skip--left { left: 4%; }
+.player__skip--right { right: 4%; }
+.player__skip span {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+@keyframes skip {
+  0% { opacity: 0; transform: scale(0.8); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+.player__fail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  color: var(--text-2);
+  background: rgba(8, 9, 11, 0.55);
+  pointer-events: none;
+}

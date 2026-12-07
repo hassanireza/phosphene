@@ -1,0 +1,34 @@
+# Phosphene
+
+Films made of code. A mobile first, single page showcase of creative coding videos written in Python and JavaScript, with the source in Monaco beside every film.
+
+Stack: React 19, TypeScript (class based architecture), WebGL2 hero, Monaco, Vite, GitHub Actions to GitHub Pages.
+
+## Run
+
+```
+npm install
+npm run dev
+```
+
+## Add a film
+
+1. Put the render in `public/videos/<id>.mp4` and a poster in `public/posters/<id>.webp`.
+2. Put the source in `public/code/<id>/<file>`.
+3. Add one entry to `public/data/films.json` (copy an existing one). `tile` sets the masonry shape: `wide`, `square`, `portrait` or `tall`.
+
+Only `hadopsalm-promo` ships with its mp4. The others show their poster and a short notice until their video file is added.
+
+## Deploy
+
+Push to `main`. In the repo settings, set Pages source to GitHub Actions. The workflow in `.github/workflows/deploy.yml` type-checks, builds and publishes.
+
+## Structure
+
+- `src/core` Ticker, Store, ScrollMonitor, Env, math
+- `src/engine` HeroRenderer (WebGL2), GlitchField, FlipAnimator, PreviewScheduler, Monaco setup
+- `src/domain` Film, Catalog, FilmRoute
+- `src/layout` MasonryLayout
+- `src/player` PlayerController, FrameGestures
+- `src/state` TheaterController
+- `src/components` React views

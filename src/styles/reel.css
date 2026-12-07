@@ -1,12 +1,23 @@
 .reel {
-  padding: clamp(72px, 12vh, 140px) var(--gutter) clamp(72px, 10vh, 120px);
+  /* The manifesto above already supplies its own bottom padding, so the reel
+     starts close: a hairline, a small eyebrow, then the title. */
+  position: relative;
+  margin: 0 var(--gutter);
+  padding: clamp(18px, 3vh, 32px) 0 clamp(64px, 9vh, 112px);
+  border-top: 1px solid var(--border);
+}
+.reel__eyebrow {
+  margin-bottom: clamp(14px, 2.4vh, 22px);
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--text-3);
 }
 .reel__head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.4rem;
 }
 .reel__title {
   font-family: var(--font-display);
@@ -34,7 +45,7 @@
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  margin: 0 calc(var(--gutter) * -1) 12px;
+  margin: 0 calc(var(--gutter) * -1) 10px;
   padding: 10px var(--gutter);
   scrollbar-width: none;
   background: linear-gradient(var(--bg) 62%, rgba(8, 9, 11, 0));

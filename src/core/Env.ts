@@ -8,8 +8,13 @@ export class Env {
     return import.meta.env.BASE_URL;
   }
 
-  /** "posters/a.webp" -> "<base>posters/a.webp" */
+  /**
+   * "posters/a.webp" -> "<base>posters/a.webp".
+   * A full http(s) URL passes through untouched, which is how films stream
+   * from the portfolio site instead of being uploaded to this repo.
+   */
   static asset(path: string): string {
+    if (/^https?:\/\//i.test(path)) return path;
     return `${Env.baseUrl}${path.replace(/^\/+/, "")}`;
   }
 

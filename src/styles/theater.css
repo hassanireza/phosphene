@@ -28,7 +28,9 @@
   align-items: center;
   gap: 4px;
   height: calc(var(--bar-h) + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) 6px 0;
+  /* Safe space on both sides so the next button never touches the screen edge
+     or the notch / rounded corners in landscape. */
+  padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
   border-bottom: 1px solid var(--border);
   background: rgba(8, 9, 11, 0.9);
   opacity: 0;
@@ -50,6 +52,7 @@
   display: flex;
   justify-content: center;
   gap: 4px;
+  min-width: 0;
 }
 .seg {
   display: inline-flex;
@@ -69,6 +72,31 @@
 }
 .theater__nav {
   display: flex;
+  flex-shrink: 0;
+}
+
+/* Narrow phones: Film / Code collapse to icon only so everything fits. */
+@media (max-width: 520px) {
+  .theater__bar {
+    gap: 2px;
+  }
+  .theater__count {
+    padding: 0 6px;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+  .seg {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 0;
+    gap: 0;
+  }
+  .theater__nav .pbtn--lg {
+    min-width: 44px;
+    height: 44px;
+  }
 }
 
 .theater__scroll {

@@ -75,7 +75,7 @@
       ],
       "run": "python noctiluca_promo.py --save promo.mp4",
       "poster": "posters/noctiluca-promo.webp",
-      "video": "videos/noctiluca-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/noctiluca-promo/noctiluca-promo.mp4",
       "code": {
         "src": "code/noctiluca-promo/noctiluca_promo.py",
         "filename": "noctiluca_promo.py",
@@ -116,46 +116,13 @@
       ],
       "run": "python hadopsalm_promo.py --save hadopsalm-promo.mp4",
       "poster": "posters/hadopsalm-promo.webp",
-      "video": "videos/hadopsalm-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/hadopsalm-promo/hadopsalm-promo.mp4",
       "code": {
         "src": "code/hadopsalm-promo/hadopsalm_promo.py",
         "filename": "hadopsalm_promo.py",
         "language": "python"
       },
       "fps": 60
-    },
-    {
-      "id": "theory-gambit-promo",
-      "title": "Theory Gambit",
-      "subtitle": "Psy Trance Cut",
-      "year": 2026,
-      "blurb": "Kinetic type played like a keyboard, through kaleidoscope feedback tunnels.",
-      "duration": "1:00",
-      "width": 1280,
-      "height": 720,
-      "tile": "square",
-      "focus": 50,
-      "tags": [
-        "Python",
-        "NumPy",
-        "Kinetic type",
-        "Kaleidoscope"
-      ],
-      "specs": [
-        {
-          "label": "Output",
-          "value": "1280 x 720"
-        }
-      ],
-      "run": "python theory_gambit_psy.py --save theory-gambit-promo.mp4",
-      "poster": "posters/theory-gambit-promo.webp",
-      "video": "videos/theory-gambit-promo.mp4",
-      "code": {
-        "src": "code/theory-gambit-promo/tgp_scenes.py",
-        "filename": "tgp_scenes.py",
-        "language": "python"
-      },
-      "fps": 30
     },
     {
       "id": "machine-promo",
@@ -190,7 +157,7 @@
       ],
       "run": "python machine_promo.py --save machine-promo.mp4",
       "poster": "posters/machine-promo.webp",
-      "video": "videos/machine-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/machine-promo/machine-promo.mp4",
       "code": {
         "src": "code/machine-promo/machine_promo.py",
         "filename": "machine_promo.py",
@@ -231,7 +198,7 @@
       ],
       "run": "python woodland_chess_promo.py --save promo.mp4",
       "poster": "posters/woodland-chess-promo.webp",
-      "video": "videos/woodland-chess-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/woodland-chess-promo/woodland-chess-promo.mp4",
       "code": {
         "src": "code/woodland-chess-promo/woodland_chess_promo.py",
         "filename": "woodland_chess_promo.py",
@@ -272,7 +239,7 @@
       ],
       "run": "python make_music.py && python hype_film.py --save silent.mp4",
       "poster": "posters/aurum-maze-promo.webp",
-      "video": "videos/aurum-maze-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/aurum-maze-promo/aurum-maze-promo.mp4",
       "code": {
         "src": "code/aurum-maze-promo/hype_film.py",
         "filename": "hype_film.py",
@@ -313,7 +280,7 @@
       ],
       "run": "python score.py && python build.py && python render.py --video the-pit-promo.mp4 --audio out/pit_promo_score.wav",
       "poster": "posters/the-pit-promo.webp",
-      "video": "videos/the-pit-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/the-pit-promo/the-pit-promo.mp4",
       "code": {
         "src": "code/the-pit-promo/promo.src.html",
         "filename": "promo.src.html",
@@ -354,7 +321,7 @@
       ],
       "run": "python3 kalyxis_teaser.py render MUSIC.mp4 kalyxis-teaser.mp4",
       "poster": "posters/kalyxis-teaser.webp",
-      "video": "videos/kalyxis-teaser.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/kalyxis-teaser/kalyxis-teaser.mp4",
       "code": {
         "src": "code/kalyxis-teaser/kalyxis_teaser.py",
         "filename": "kalyxis_teaser.py",
@@ -395,7 +362,7 @@
       ],
       "run": "python3 score.py && python3 film.py render glasshouse-promo.mp4",
       "poster": "posters/glasshouse-promo.webp",
-      "video": "videos/glasshouse-promo.mp4",
+      "video": "https://hassanireza.github.io/assets/creative/glasshouse-promo/glasshouse-promo.mp4",
       "code": {
         "src": "code/glasshouse-promo/film.py",
         "filename": "film.py",

@@ -17,7 +17,9 @@ npm run dev
 2. Put the source in `public/code/<id>/<file>`.
 3. Add one entry to `public/data/films.json` (copy an existing one). `tile` sets the masonry shape: `wide`, `square`, `portrait` or `tall`.
 
-Only `hadopsalm-promo` ships with its mp4. The others show their poster and a short notice until their video file is added.
+`hadopsalm-promo` and `theory-gambit-editorial` ship with their mp4. The others show their poster and a short notice until their video file is added.
+
+Film order is the order of entries in `films.json`: newest first. An optional `preview` field points to a small looping clip used on the tile, so the full video only loads in the theater.
 
 ## Deploy
 

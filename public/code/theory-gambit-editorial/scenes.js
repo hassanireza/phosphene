@@ -95,10 +95,9 @@ function S4(ctx, b) {
 }
 
 // S5 the wall: one theory per beat, a different crop of the portrait each bar
-const PANEL = [[250, 40, 230, 361], [270, 70, 170, 267], [200, 250, 300, 471], [140, 200, 280, 440], [0, 300, 300, 472], [60, 0, 458, 720]];
 function S5(ctx, b) {
   const E5 = TG.D.entries, k = Math.min(31, Math.floor(b)), idx = Math.floor(k * 116 / 32), e = E5[idx], fb = frac(b), tx = { x0: 440, x1: 1224 };
-  const bar = Math.floor(b / 4) % 6;
+  const bar = Math.min(7, Math.floor(b / 4));    // 8 bars, 8 different frames
   art(M, TOP, 336, 528, "panel");
   ctx.save(); ctx.beginPath(); ctx.rect(M, TOP, 336, 528); ctx.clip();
   drawP(ctx, "p" + bar, M, TOP, { reveal: 1, g: .22 * F.kick + (fb < .1 ? .12 : 0), rgb: 2 + 7 * F.kick, sc: 1 + .04 * F.kick, seed: k + 5 });
@@ -249,12 +248,16 @@ function audit() {
 }
 /* ---------- boot ---------- */
 (async () => {
-  const load = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = src });
+  let imgs;
+  const load = src => new Promise((r, x) => { const im = new Image(); im.onload = () => r(im); im.onerror = () => x(new Error("missing " + src)); im.src = src });
   TG.D = await (await fetch("assets/data.json")).json();
-  [TG.IMG.thumb, TG.IMG.logo] = await Promise.all([load("assets/thumbnail.jpg"), load("assets/logo.png")]);
+  const names = ["hero-01", "feel-01", "resolve-01", ...Array.from({ length: 8 }, (_, k) => `wall-${String(k + 1).padStart(2, "0")}`)];
+  [TG.IMG.logo, ...imgs] = await Promise.all([load("assets/logo.png"), ...names.map(n => load(`assets/images/${n}.jpg`))]);
+  const I = Object.fromEntries(names.map((n, k) => [n, imgs[k]]));
   await Promise.all(["italic 300 100px 'Cormorant Garamond'", "500 100px 'Cormorant Garamond'", "400 100px 'Cormorant Garamond'", "300 100px 'Jost'", "400 100px 'Jost'", "500 100px 'Jost'", "400 100px 'JetBrains Mono'"].map(f => document.fonts.load(f)));
-  mkPortrait("A", 60, 0, 640, 720, 640, 720, { fadeR: 250, fadeB: 60 }); mkPortrait("A2", 150, 0, 512, 576, 640, 720, { fadeR: 250, fadeB: 60 });
-  PANEL.forEach((p, k) => mkPortrait("p" + k, p[0], p[1], p[2], p[3], 336, 528, {}));
-  mkHalftone("H", 225, 10, 284, 320, 640, 720, 8);
+  // every slot has its own picture (see README: image slots). Full frames are used uncropped; the Feel close-up is cut from feel-01 for the halftone.
+  mkPortrait("A", I["hero-01"], 0, 0, 1280, 1440, 640, 720, { fadeR: 250, fadeB: 60 }); mkPortrait("A2", I["resolve-01"], 0, 0, 1280, 1440, 640, 720, { fadeR: 250, fadeB: 60 });
+  for (let k = 0; k < 8; k++) { const im = I[`wall-${String(k + 1).padStart(2, "0")}`]; mkPortrait("p" + k, im, 0, 0, im.width, im.height, 336, 528, {}) }
+  mkHalftone("H", I["feel-01"], 370, 0, 540, 608, 640, 720, 8);
   window.READY = true;
 })();

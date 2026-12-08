@@ -3,7 +3,7 @@
      starts close: a hairline, a small eyebrow, then the title. */
   position: relative;
   margin: 0 var(--gutter);
-  padding: clamp(18px, 3vh, 32px) 0 clamp(64px, 9vh, 112px);
+  padding: clamp(18px, 3vh, 32px) 0 clamp(24px, 4vh, 40px);
   border-top: 1px solid var(--border);
 }
 .reel__eyebrow {

@@ -1,12 +1,12 @@
 .footer {
   position: relative;
-  padding: clamp(64px, 12vh, 120px) var(--gutter) calc(env(safe-area-inset-bottom) + 18px);
+  padding: clamp(32px, 5vh, 56px) var(--gutter) calc(env(safe-area-inset-bottom) + 20px);
   border-top: 1px solid var(--border);
   overflow: hidden;
 }
 .footer__grid {
   display: grid;
-  gap: 2.2rem;
+  gap: 1.4rem;
 }
 .footer__title {
   font-family: var(--font-display);
@@ -22,7 +22,7 @@
 }
 .footer__links {
   display: grid;
-  gap: 0.4rem;
+  gap: 0;
   font-size: 0.72rem;
   letter-spacing: 0.22em;
 }
@@ -53,12 +53,15 @@
   border-radius: 2px;
 }
 .footer__mark {
-  margin: clamp(40px, 8vh, 90px) -0.04em 0;
+  /* Sized from the space between the gutters, so the word always fits with
+     the same safe space on both sides (the italic "e" overhangs a little). */
+  margin: clamp(20px, 3.5vh, 44px) 0 0;
+  padding-right: 0.06em;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(5.5rem, 31vw, 30rem);
-  line-height: 0.74;
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 3.75), 30rem);
+  line-height: 0.95;
   letter-spacing: -0.04em;
   white-space: nowrap;
   color: transparent;
@@ -66,7 +69,7 @@
   user-select: none;
 }
 .footer__fine {
-  margin-top: 1.2rem;
+  margin-top: 0.4rem;
   font-size: 0.6rem;
   letter-spacing: 0.26em;
   color: var(--text-3);

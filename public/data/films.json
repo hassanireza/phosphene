@@ -81,7 +81,8 @@
         "filename": "noctiluca_promo.py",
         "language": "python"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/noctiluca-promo-preview.mp4"
     },
     {
       "id": "hadopsalm-promo",
@@ -122,7 +123,8 @@
         "filename": "hadopsalm_promo.py",
         "language": "python"
       },
-      "fps": 60
+      "fps": 60,
+      "preview": "videos/hadopsalm-promo-preview.mp4"
     },
     {
       "id": "machine-promo",
@@ -163,7 +165,8 @@
         "filename": "machine_promo.py",
         "language": "python"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/machine-promo-preview.mp4"
     },
     {
       "id": "woodland-chess-promo",
@@ -171,7 +174,7 @@
       "subtitle": "Play with Intent",
       "year": 2026,
       "blurb": "A trident and a knight built from points, scored in D minor.",
-      "duration": "0:15",
+      "duration": "0:56",
       "width": 1920,
       "height": 1080,
       "tile": "portrait",
@@ -204,7 +207,8 @@
         "filename": "woodland_chess_promo.py",
         "language": "python"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/woodland-chess-promo-preview.mp4"
     },
     {
       "id": "aurum-maze-promo",
@@ -245,7 +249,8 @@
         "filename": "hype_film.py",
         "language": "python"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/aurum-maze-promo-preview.mp4"
     },
     {
       "id": "the-pit-promo",
@@ -286,7 +291,8 @@
         "filename": "promo.src.html",
         "language": "html"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/the-pit-promo-preview.mp4"
     },
     {
       "id": "kalyxis-teaser",
@@ -327,7 +333,8 @@
         "filename": "kalyxis_teaser.py",
         "language": "python"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/kalyxis-teaser-preview.mp4"
     },
     {
       "id": "glasshouse-promo",
@@ -368,7 +375,8 @@
         "filename": "film.py",
         "language": "python"
       },
-      "fps": 30
+      "fps": 30,
+      "preview": "videos/glasshouse-promo-preview.mp4"
     }
   ]
 }

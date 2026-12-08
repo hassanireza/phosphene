@@ -19,7 +19,7 @@ export class PreviewScheduler {
   constructor(limit = 2, minRatio = 0.6) {
     this.limit = limit;
     this.minRatio = minRatio;
-    this.observer = new IntersectionObserver(this.onEntries, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] });
+    this.observer = new IntersectionObserver(this.onEntries, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
   }
 
   register(target: PreviewTarget): () => void {
@@ -45,7 +45,14 @@ export class PreviewScheduler {
   private readonly onEntries = (entries: IntersectionObserverEntry[]): void => {
     for (const entry of entries) {
       const target = this.byEl.get(entry.target);
-      if (target) this.ratios.set(target, entry.intersectionRatio);
+      if (!target) continue;
+      // A tile can be "mostly on screen" two ways: most of the tile is visible,
+      // or the tile fills most of the viewport. Tall tiles on a phone can never
+      // pass the first test, so score by whichever is larger.
+      const viewH = entry.rootBounds?.height ?? window.innerHeight;
+      const coverage = viewH > 0 ? entry.intersectionRect.height / viewH : 0;
+      const score = entry.isIntersecting ? Math.max(entry.intersectionRatio, Math.min(1, coverage * 1.4)) : 0;
+      this.ratios.set(target, score);
     }
     const winners = [...this.ratios.entries()]
       .filter(([, r]) => r >= this.minRatio)

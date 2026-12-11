@@ -36,7 +36,7 @@
       "video": "videos/atelier-aura-reel.mp4",
       "preview": "videos/atelier-aura-reel-preview.mp4",
       "code": {
-        "src": "code/atelier-aura-reel/scenes.js",
+        "src": "code/atelier-aura-reel/src/scenes.js",
         "filename": "scenes.js",
         "language": "javascript"
       },
@@ -78,7 +78,7 @@
       "video": "videos/strategy-pyramid-reel.mp4",
       "preview": "videos/strategy-pyramid-reel-preview.mp4",
       "code": {
-        "src": "code/strategy-pyramid-reel/main.js",
+        "src": "code/strategy-pyramid-reel/src/main.js",
         "filename": "main.js",
         "language": "javascript"
       },

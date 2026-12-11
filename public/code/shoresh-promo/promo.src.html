@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shoresh promo</title>
+<style>
+/*__FONTS__*/
+/*__SHORESH_CSS__*/
+</style>
+<style>
+/* ======================================================================= promo layer
+   Only Shoresh tokens: --stone, --ink, --tekhelet, --olive, --clay, --honey, --card, --stone-3, radii 16/22, 1.5px borders with a
+   thicker bottom "lip" on keys and tiles, Fraunces italic for display, DM Sans for text, Noto Serif Hebrew for Hebrew.
+   9:16 safe area for text (Reels / Shorts / Stories UI): left 48, right 72, top 160, bottom 240  ->  x 48..648, y 160..1040. */
+html, body { width: 720px; height: 1280px; margin: 0; overflow: hidden; background: var(--stone); }
+body::before { display: none; }
+#stage { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: hidden; background: var(--stone); }
+.backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#ghost { position: absolute; right: -90px; top: 90px; width: 900px; text-align: center; font-family: var(--hebrew); font-weight: 700; font-size: 940px; line-height: 1;
+         color: rgba(29, 36, 51, 0.05); transform-origin: 50% 55%; direction: rtl; }
+#tint { position: absolute; inset: 0; background: radial-gradient(70% 38% at 0% 0%, rgba(43,76,155,.16), transparent 70%), radial-gradient(70% 38% at 100% 100%, rgba(98,121,58,.17), transparent 70%); }
+#roots, #fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.scene { position: absolute; inset: 0; display: none; z-index: 2; }
+#wipe { position: absolute; inset: 0; z-index: 9; transform: translateY(100%); pointer-events: none; }
+#wipe::after { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 6px; background: var(--stone); opacity: .9; }
+
+/* ---- kinetic type */
+.hl { position: absolute; left: 48px; margin: 0; font-family: var(--display); font-style: italic; font-weight: 600; color: var(--ink); line-height: 1.04; letter-spacing: -.015em; }
+.hl .ln { display: block; white-space: nowrap; margin-bottom: .1em; }
+.hl .w { display: inline-block; transform-origin: 0 100%; padding-right: .05em; }
+.t { color: var(--tekhelet); } .td { color: var(--tekhelet-dark); } .ol { color: #4a5d2b; } .cl { color: var(--clay); }
+.eb { position: absolute; font-family: var(--body); font-weight: 700; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; color: var(--tekhelet); white-space: nowrap; }
+.wm { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--display); font-style: italic; font-weight: 600; color: var(--tekhelet-dark); line-height: 1.05; white-space: nowrap; }
+.wm span { display: inline-block; }
+
+/* ---- real components at phone scale (x1.6 of the app: radius 16/22 -> 26/35, 1.5px borders -> 2.4px, lip 3-4px -> 5-6px) */
+.rtile { position: absolute; width: 176px; height: 236px; border: 2.5px solid var(--tekhelet); border-bottom-width: 7px; border-radius: 28px; background: linear-gradient(rgba(43,76,155,.06), rgba(43,76,155,.06)), var(--card);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-shadow: 0 10px 26px rgba(60,48,20,.08); }
+.rtile .he { font-size: 168px; line-height: 1.02; font-weight: 700; color: var(--tekhelet-dark); display: block; margin-top: -8px; }
+.rtile .lt { font-family: var(--body); font-style: italic; font-size: 40px; color: var(--ink-2); margin-top: -6px; }
+.wcard { position: absolute; left: 48px; width: 600px; height: 148px; display: flex; align-items: center; gap: 24px; padding: 0 30px; border: 2.4px solid var(--stone-3); border-radius: 35px; background: var(--card); box-shadow: 0 10px 28px rgba(60,48,20,.08); }
+.wcard .hebox { width: 250px; flex: none; text-align: center; }
+.wcard .he { font-size: 76px; line-height: 1.35; color: var(--ink); display: inline-block; }
+.wcard .he b { color: var(--tekhelet-dark); font-weight: 700; }
+.wcard .tx { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.wcard .tr { font-family: var(--body); font-style: italic; font-size: 40px; line-height: 1.15; color: var(--ink); font-weight: 500; }
+.wcard .en { font-family: var(--body); font-size: 30px; line-height: 1.25; color: var(--ink-3); }
+.wcard .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--tekhelet); position: absolute; right: 26px; top: 26px; }
+.lcard { position: absolute; left: 48px; width: 600px; height: 104px; display: flex; align-items: center; gap: 22px; padding: 0 24px; border: 2.4px solid var(--stone-3); border-radius: 35px; background: var(--card); box-shadow: 0 8px 22px rgba(60,48,20,.07); }
+.lcard .nd { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--body); font-weight: 700; font-size: 26px; background: var(--olive); box-shadow: 0 5px 0 #4a5d2b; flex: none; }
+.lcard.now { border-color: var(--tekhelet); background: linear-gradient(var(--tekhelet-soft), var(--card) 90%); }
+.lcard.now .nd { background: var(--tekhelet); box-shadow: 0 5px 0 var(--tekhelet-dark); }
+.lcard .ti { font-family: var(--body); font-weight: 700; font-size: 34px; line-height: 1.15; color: var(--ink); }
+.lcard .bl { font-family: var(--body); font-size: 24px; line-height: 1.25; color: var(--ink-3); }
+.lcard .ck { margin-left: auto; color: var(--olive); }
+.lcard.now .ck { color: var(--tekhelet); }
+.cta { position: absolute; left: 130px; width: 460px; height: 100px; border-radius: 26px; border: 3px solid var(--tekhelet-dark); border-bottom-width: 9px; background: var(--tekhelet); color: #fff;
+       display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--body); font-weight: 700; font-size: 40px; letter-spacing: .01em; }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 26px; border-radius: 30px; background: linear-gradient(var(--olive-soft), var(--olive-soft)), var(--card); color: #4a5d2b; font-family: var(--body); font-weight: 700; font-size: 28px; white-space: nowrap; }
+.logo { position: absolute; display: block; border-radius: 22%; box-shadow: 0 10px 30px rgba(29,36,51,.16); }
+svg.icon { display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="backdrop"><div id="tint"></div><span id="ghost" dir="rtl" lang="he">ש</span><div class="backdrop-grain"></div></div>
+  <canvas id="roots" width="720" height="1280"></canvas>
+  <canvas id="fx" width="720" height="1280"></canvas>
+
+  <!-- 0 · riser: logo + wordmark + the app's own tagline -->
+  <section class="scene" id="s_riser">
+    <img class="logo" data-aud="art" data-g="logo" data-in="logo" data-fx="pop" data-dur="10" src="assets/shoresh-logo.png" style="left:210px;top:296px;width:300px;height:300px">
+    <div class="wm" style="top:636px;font-size:136px" id="wm0"></div>
+  </section>
+
+  <!-- 1 · "Learn Hebrew from the root." -->
+  <section class="scene" id="s_head">
+    <h1 class="hl" style="top:180px;font-size:158px">
+      <span class="ln"><span class="w" data-aud="text" data-g="a1" data-in="h1" data-dy="110">Learn</span></span>
+      <span class="ln"><span class="w" data-aud="text" data-g="a2" data-in="h2" data-dy="110">Hebrew</span></span>
+      <span class="ln"><span class="w" data-aud="text" data-g="a3" data-in="h3" data-dy="70" style="font-size:.5em">from the</span></span>
+      <span class="ln" style="margin-top:-.1em"><span class="w t" data-aud="text" data-g="a4" data-in="h4" data-dy="120" style="font-size:1.32em">root.</span></span>
+    </h1>
+  </section>
+
+  <!-- 2 · one root: three letters, one idea -->
+  <section class="scene" id="s_root">
+    <h1 class="hl" style="top:186px;font-size:112px">
+      <span class="ln"><span class="w" data-aud="text" data-g="b1" data-in="r1" data-dy="90">Three</span></span>
+      <span class="ln"><span class="w" data-aud="text" data-g="b2" data-in="r1+4" data-dy="90">letters.</span></span>
+    </h1>
+    <div class="rtile" data-aud="art" data-g="k1" data-in="r1" data-fx="pop" data-dur="10" style="left:472px;top:470px"><span class="he" lang="he">כ</span><span class="lt">k</span></div>
+    <div class="rtile" data-aud="art" data-g="k2" data-in="r2" data-fx="pop" data-dur="10" style="left:272px;top:470px"><span class="he" lang="he">ת</span><span class="lt">t</span></div>
+    <div class="rtile" data-aud="art" data-g="k3" data-in="r3" data-fx="pop" data-dur="10" style="left:72px;top:470px"><span class="he" lang="he">ב</span><span class="lt">v</span></div>
+    <h1 class="hl" style="top:776px;font-size:132px;left:60px">
+      <span class="ln"><span class="w ol" data-aud="text" data-g="b3" data-in="r4" data-dy="100">to write.</span></span>
+    </h1>
+    <div class="eb" data-aud="text" data-g="b4" data-in="r4+6" style="left:60px;top:724px;color:var(--ink-2);font-size:26px">One root means</div>
+  </section>
+
+  <!-- 3 · a whole family of words -->
+  <section class="scene" id="s_family">
+    <h1 class="hl" style="top:182px;font-size:116px">
+      <span class="ln"><span class="w" data-aud="text" data-g="c1" data-in="f0" data-dy="90">A whole</span></span>
+      <span class="ln"><span class="w t" data-aud="text" data-g="c2" data-in="f0+4" data-dy="90">family.</span></span>
+    </h1>
+    <div id="cards"></div>
+  </section>
+
+  <!-- 4 · from Alef-Bet to real Hebrew -->
+  <section class="scene" id="s_path">
+    <h1 class="hl" style="top:176px;font-size:86px">
+      <span class="ln"><span class="w" data-aud="text" data-g="d1" data-in="p1" data-dy="80">From Alef-Bet</span></span>
+      <span class="ln"><span class="w t" data-aud="text" data-g="d2" data-in="p6" data-dy="80">to real Hebrew.</span></span>
+    </h1>
+    <div id="levels"></div>
+  </section>
+
+  <!-- 5 · end card -->
+  <section class="scene" id="s_end">
+    <img class="logo" data-aud="art" data-g="elogo" data-in="e1" data-fx="pop" data-dur="10" src="assets/shoresh-logo.png" style="left:230px;top:196px;width:260px;height:260px">
+    <div class="wm" style="top:486px;font-size:148px" id="wm1"></div>
+    <div class="hl" style="left:0;right:0;top:662px;text-align:center;font-size:58px;font-weight:500"><span class="w" data-aud="text" data-g="e5" data-in="e3" data-dy="50" style="display:inline-block">Hebrew from the root.</span></div>
+    <div class="cta" id="cta" data-aud="art" data-g="cta" data-in="e4" data-fx="pop" data-dur="10" style="top:790px">Start learning</div>
+    <div class="pill" data-aud="text" data-g="e6" data-in="e5" data-dy="30" style="left:50%;top:938px;margin-left:-142px;width:284px;justify-content:center" id="offl"></div>
+  </section>
+
+  <div id="wipe"></div>
+</div>
+
+<script>
+/*__TL__*/
+/*__FEATURES__*/
+const C = TL.cues, N = TL.n;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = t => 1 - Math.pow(1 - t, 3);
+const ei = t => t * t * t;
+const eob = (t, s = 1.7) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+const $ = s => document.querySelector(s);
+
+/* ------------------------------------------------------------ app icons (kit.tsx: 24 grid, stroke 1.75) */
+const ICONS = {
+  check: '<path d="M20 6 9 17l-5-5"/>', play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+};
+const icon = (n, s = 28, fill = false) => `<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+
+/* ------------------------------------------------------------ wordmark: one span per letter, staggered */
+function wordmark(id, text, cue, gap) {
+  const el = $(id);
+  el.innerHTML = [...text].map((c, i) => `<span data-aud="text" data-g="${id.slice(1)}" data-in="${cue}+${i * gap}" data-dy="${i % 2 ? 70 : 90}">${c}</span>`).join('');
+}
+wordmark('#wm0', 'Shoresh', 'wm', 1);
+wordmark('#wm1', 'Shoresh', 'e2', 2);
+$('#offl').innerHTML = icon('check', 30) + 'Works offline';
+
+/* ------------------------------------------------------------ family cards (src/content/course.ts, root k-t-v) */
+const ROOT = new Set(['כ', 'ת', 'ב', 'ך']);
+function heSpans(str) {
+  const parts = [];
+  for (const ch of str) { if (/[\u0591-\u05C7]/.test(ch) && parts.length) parts[parts.length - 1] += ch; else parts.push(ch); }
+  return parts.map(p => ROOT.has(p[0]) ? `<b>${p}</b>` : p).join('');
+}
+const WORDS = [['כָּתַב', 'katav', 'wrote'], ['מִכְתָּב', 'michtav', 'letter'], ['כְּתִיבָה', 'ktiva', 'writing']];
+$('#cards').innerHTML = WORDS.map(([he, tr, en], i) =>
+  `<div class="wcard" data-aud="art" data-g="w${i}" data-in="f${i + 1}" data-dx="${i % 2 ? 70 : -70}" data-fx="side" data-dur="10" style="top:${470 + i * 172}px">
+     <div class="hebox"><span class="he" lang="he" dir="rtl">${heSpans(he)}</span></div>
+     <div class="tx"><span class="tr">${tr}</span><span class="en">${en}</span></div><span class="dot"></span></div>`).join('');
+
+/* ------------------------------------------------------------ level path (LEVEL_INFO in src/content/Library.ts) */
+const LEVELS = [['A0', 'Alef-Bet', 'Letters, final forms, vowels'], ['A1', 'First words', 'Greetings, people, numbers'], ['A2', 'Building blocks', 'Present tense, plurals'],
+                ['B1', 'Roots', 'The shoresh system, past tense'], ['B2', 'Real Hebrew', 'Reading without vowel points']];
+$('#levels').innerHTML = LEVELS.map(([c, t, b], i) =>
+  `<div class="lcard ${i === 4 ? 'now' : ''}" data-aud="art" data-g="l${i}" data-in="p${i + 1}" data-dx="${i % 2 ? 60 : -60}" data-fx="side" data-dur="10" style="top:${392 + i * 124}px">
+     <div class="nd">${c}</div><div><div class="ti">${t}</div><div class="bl">${b}</div></div><span class="ck">${i === 4 ? icon('play', 34, true) : icon('check', 36)}</span></div>`).join('');
+
+/* ------------------------------------------------------------ animation registry (scene scoped, deterministic) */
+const num = s => { const m = /^([a-z0-9_]+)([+-]\d+)?$/.exec(s); return C[m[1]] + (m[2] ? parseInt(m[2]) : 0); };
+const ANIMS = [];
+document.querySelectorAll('.scene').forEach(sc => {
+  const name = sc.id.slice(2);
+  sc.querySelectorAll('[data-in]').forEach(el => ANIMS.push({ el, name, start: num(el.dataset.in), dur: +(el.dataset.dur || 9), dy: +(el.dataset.dy || 0), dx: +(el.dataset.dx || 0), fx: el.dataset.fx || 'slam' }));
+});
+function updateAnim(a, f) {
+  const el = a.el, p = clamp((f - a.start + 1) / a.dur);
+  let op = 0, tx = 0, ty = 0, sc = 1, bl = 0;
+  if (f >= a.start) {
+    op = clamp(p * 3.2);
+    if (a.fx === 'pop') { sc = 0.55 + 0.45 * eob(p, 2.3); }
+    else if (a.fx === 'side') { tx = (1 - eob(p, 1.5)) * a.dx; }
+    else { ty = (1 - eob(p, 1.6)) * a.dy; sc = 1 + (1 - eo(p)) * 0.05; bl = (1 - p) * 6; }
+  }
+  el.style.opacity = op;
+  el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+  el.style.filter = bl > 0.4 ? `blur(${bl.toFixed(1)}px)` : 'none';
+  el.dataset.st = op < 0.02 ? 'hidden' : (p >= 1 ? 'in' : 'moving');
+}
+
+/* ------------------------------------------------------------ roots: a procedural root system grows one generation per beat */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const SEGS = [];
+(function genRoots() {
+  const rnd = mulberry(23), MAXD = 7, born = TL.beats[4], gap = Math.round((TL.beats[16] - TL.beats[4]) / (MAXD + 1));
+  function branch(x, y, ang, len, w, d) {
+    ang = clamp(ang, Math.PI * 0.14, Math.PI * 0.86);
+    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    SEGS.push({ x, y, x2, y2, cx: (x + x2) / 2 + (rnd() - .5) * len * .45, cy: (y + y2) / 2 + (rnd() - .5) * len * .2, w, d, t0: born + d * gap, last: d === MAXD });
+    if (d >= MAXD) return;
+    const n = d < 2 ? 3 : (rnd() < .55 ? 2 : 1);
+    for (let i = 0; i < n; i++) branch(x2, y2, ang + (i - (n - 1) / 2) * (0.55 + rnd() * .45) + (rnd() - .5) * .3, len * (0.74 + rnd() * .1), w * .72, d + 1);
+  }
+  branch(360, 1004, Math.PI / 2, 96, 11, 0);
+})();
+const rc = $('#roots').getContext('2d');
+function drawRoots(f, bass) {
+  rc.clearRect(0, 0, 720, 1280);
+  if (f < TL.beats[4]) return;
+  rc.lineCap = 'round';
+  for (const s of SEGS) {
+    const g = clamp((f - s.t0) / 26); if (g <= 0) continue;
+    const e = eo(g), steps = Math.max(2, Math.round(10 * e));
+    rc.beginPath(); rc.moveTo(s.x, s.y);
+    for (let i = 1; i <= steps; i++) { const t = (i / steps) * e, u = 1 - t; rc.lineTo(u * u * s.x + 2 * u * t * s.cx + t * t * s.x2, u * u * s.y + 2 * u * t * s.cy + t * t * s.y2); }
+    rc.strokeStyle = `rgba(43,76,155,${(0.62 - s.d * 0.045).toFixed(3)})`; rc.lineWidth = s.w * (1 + 0.1 * bass); rc.stroke();
+    if (s.last && g >= 1) { rc.fillStyle = 'rgba(98,121,58,.85)'; rc.beginPath(); rc.arc(s.x2, s.y2, 7 + 3 * bass, 0, 6.283); rc.fill(); }
+  }
+}
+
+/* ------------------------------------------------------------ riser rings (contract onto the logo and arrive on the drop) */
+const fc = $('#fx').getContext('2d');
+function drawFX(f, bass, hat) {
+  fc.clearRect(0, 0, 720, 1280);
+  const drop = TL.beats[2];
+  if (f < drop + 2) {
+    for (let i = 0; i < 4; i++) {
+      const st = 2 + i * 6, p = clamp((f - st) / (drop - st)), r = 900 - eo(p) * (900 - 190), a = (0.10 + 0.22 * p) * (1 - clamp((f - drop) / 2));
+      fc.strokeStyle = `rgba(43,76,155,${a.toFixed(3)})`; fc.lineWidth = 3 + 3 * p; fc.beginPath(); fc.arc(360, 446, r, 0, 6.283); fc.stroke();
+    }
+    // hats flick small olive sparks off the logo
+    for (const h of [C.wm, C.hat2]) { const a = f - h; if (a >= 0 && a < 14) { for (let k = 0; k < 10; k++) { const ang = k * 0.628 + h, r = 170 + a * 10; fc.fillStyle = `rgba(98,121,58,${(0.8 * (1 - a / 14)).toFixed(2)})`; fc.beginPath(); fc.arc(360 + Math.cos(ang) * r, 446 + Math.sin(ang) * r, 4, 0, 6.283); fc.fill(); } } }
+  }
+  // downbeat ripple behind everything: one soft ring per bar, driven by the bass attack
+  for (const w of TL.wipes) { const a = f - w; if (a >= 0 && a < 26) { fc.strokeStyle = `rgba(43,76,155,${(0.28 * (1 - a / 26)).toFixed(3)})`; fc.lineWidth = 5; fc.beginPath(); fc.arc(360, 640, 60 + a * 26, 0, 6.283); fc.stroke(); } }
+  // final downbeat: the button's press sends out a ring
+  const fa = f - C.final; if (fa >= 0 && fa < 22) { fc.strokeStyle = `rgba(43,76,155,${(0.5 * (1 - fa / 22)).toFixed(3)})`; fc.lineWidth = 6; fc.beginPath(); fc.arc(360, 840, 120 + fa * 14, 0, 6.283); fc.stroke(); }
+}
+
+/* ------------------------------------------------------------ wipes + background reactions */
+const WIPE_COL = ['#2b4c9b', '#62793a', '#d9962a', '#b6532f', '#1f3a78'];
+const GHOST = { riser: 'ש', head: 'ש', root: 'כ', family: 'ת', path: 'א', end: 'ש' };
+function updateWipe(f) {
+  let y = 100, col = WIPE_COL[0];
+  TL.wipes.forEach((s, i) => {
+    if (f >= s - 9 && f < s) { y = 100 - 100 * ei((f - (s - 9)) / 9); col = WIPE_COL[i]; }
+    else if (f >= s && f < s + 12) { y = -100 * eo((f - s) / 12); col = WIPE_COL[i]; }
+  });
+  const w = $('#wipe'); w.style.background = col; w.style.transform = `translateY(${y}%)`;
+}
+let CUR = -1;
+function render(f) {
+  f = Math.max(0, Math.min(N - 1, Math.round(f))); CUR = f;
+  let cur = 'riser';
+  for (const [n, [s0, s1]] of Object.entries(TL.scenes)) { const on = f >= s0 && f < s1; $('#s_' + n).style.display = on ? 'block' : 'none'; if (on) cur = n; }
+  for (const a of ANIMS) { const [s0, s1] = TL.scenes[a.name]; if (f >= s0 && f < s1) updateAnim(a, f); }
+  const bass = Math.min(1, FEAT.bass[f] || 0), hat = Math.min(1, FEAT.hat[f] || 0);
+  const g = $('#ghost'); g.textContent = GHOST[cur]; g.style.transform = `scale(${(1 + 0.05 * bass).toFixed(4)}) rotate(${(-3 + 0.6 * bass).toFixed(3)}deg)`;
+  $('#tint').style.opacity = (0.85 + 0.15 * bass).toFixed(3);
+  // the logo breathes with the bass; the CTA is pressed by the final downbeat
+  document.querySelectorAll('.logo').forEach(el => { el.style.boxShadow = `0 10px ${30 + 26 * bass}px rgba(43,76,155,${(0.16 + 0.22 * bass).toFixed(3)})`; });
+  const cta = $('#cta'); const pr = clamp((f - C.final) / 6) * (1 - clamp((f - C.final - 14) / 10));
+  cta.style.borderBottomWidth = (9 - 6 * pr).toFixed(1) + 'px'; cta.style.marginTop = (6 * pr).toFixed(1) + 'px';
+  cta.style.boxShadow = f >= C.e4 + 10 ? `0 ${6 + 10 * bass}px ${22 + 24 * bass}px rgba(43,76,155,${(0.22 + 0.2 * bass).toFixed(3)})` : 'none';
+  drawRoots(f, bass); drawFX(f, bass, hat); updateWipe(f);
+}
+
+/* ------------------------------------------------------------ audit: 9:16 safe area, collisions, size, contrast, reading time */
+function audit() {
+  const SAFE = { l: 48, r: 648, t: 160, b: 1040 }, GAP = 8;
+  const bad = { overlap: [], outside: [], size: [], settled: 0 };
+  const rgb = c => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+  const BGL = lum([243, 237, 224]); let minC = 99, minF = 999; const seen = {};
+  for (let f = 0; f < N; f++) {
+    render(f);
+    const items = ANIMS.filter(a => a.el.dataset.st === 'in' && a.el.dataset.aud && a.el.closest('.scene').style.display === 'block').map(a => ({ el: a.el, r: a.el.getBoundingClientRect(), k: a.el.dataset.aud, g: a.el.dataset.g }));
+    bad.settled += items.length;
+    for (const it of items) {
+      const r = it.r;
+      if (r.left < SAFE.l - 0.5 || r.right > SAFE.r + 0.5 || r.top < SAFE.t - 0.5 || r.bottom > SAFE.b + 0.5) { const k = 'O' + it.g; if (!seen[k]) { seen[k] = 1; bad.outside.push(`f${f} ${it.g} ${[r.left, r.top, r.right, r.bottom].map(Math.round)}`); } }
+      if (it.k === 'text') {
+        const cs = getComputedStyle(it.el), fs = parseFloat(cs.fontSize); minF = Math.min(minF, fs);
+        const ct = (lum(rgb(cs.color)) + .05) / (BGL + .05); minC = Math.min(minC, ct > 1 ? ct : 1 / ct);
+        if (fs < 24 && !seen['F' + it.g]) { seen['F' + it.g] = 1; bad.size.push(`${it.g} ${fs}px`); }
+      }
+    }
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const A = items[i], B = items[j]; if (A.g === B.g || A.el.contains(B.el) || B.el.contains(A.el) || (A.k === 'art' && B.k === 'art')) continue;
+      const a = A.r, b = B.r, gp = (A.k === 'text' && B.k === 'text') ? GAP : 0;
+      if (a.left < b.right + gp && b.left < a.right + gp && a.top < b.bottom + gp && b.top < a.bottom + gp) { const k = `${A.g}|${B.g}`; if (!seen[k]) { seen[k] = 1; bad.overlap.push(`f${f} ${A.g} (${A.k}) x ${B.g} (${B.k})`); } }
+    }
+  }
+  bad.minContrast = +minC.toFixed(2); bad.minFontPx = minF; return bad;
+}
+function holds() {   // frames each text group is fully formed AND not hidden behind a wipe (reading time)
+  const hold = {};
+  for (let f = 0; f < N; f++) {
+    render(f);
+    if (TL.wipes.some(w => f >= w - 9 && f < w)) continue;
+    const here = new Set();
+    ANIMS.forEach(a => { if (a.el.dataset.aud === 'text' && a.el.dataset.st === 'in' && a.el.closest('.scene').style.display === 'block') here.add(a.el.dataset.g); });
+    here.forEach(g => hold[g] = (hold[g] || 0) + 1);
+  }
+  return hold;
+}
+window.READY = false;
+document.fonts.ready.then(() => { render(0); window.READY = true; });
+</script>
+</body>
+</html>

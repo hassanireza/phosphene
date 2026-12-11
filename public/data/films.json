@@ -1,6 +1,132 @@
 {
   "films": [
     {
+      "id": "atelier-aura-reel",
+      "title": "Atelier Aura",
+      "subtitle": "Brands, Set in Motion",
+      "year": 2026,
+      "blurb": "A motion studio's reel, cut to 134 BPM with every entrance on a beat.",
+      "duration": "0:13",
+      "width": 720,
+      "height": 1280,
+      "tile": "tall",
+      "focus": 50,
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Kinetic type",
+        "Brand film"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "720 x 1280, 30 fps, 13 s"
+        },
+        {
+          "label": "Tempo",
+          "value": "134 BPM, every cut on a beat"
+        },
+        {
+          "label": "Stack",
+          "value": "Canvas 2D, Playwright, Python, FFmpeg"
+        }
+      ],
+      "run": "python render.py",
+      "poster": "posters/atelier-aura-reel.webp",
+      "video": "videos/atelier-aura-reel.mp4",
+      "preview": "videos/atelier-aura-reel-preview.mp4",
+      "code": {
+        "src": "code/atelier-aura-reel/scenes.js",
+        "filename": "scenes.js",
+        "language": "javascript"
+      },
+      "fps": 30
+    },
+    {
+      "id": "strategy-pyramid-reel",
+      "title": "Strategy Pyramid",
+      "subtitle": "Start with Why",
+      "year": 2026,
+      "blurb": "Ten layers of strategy stacked bar by bar, from technique up to purpose.",
+      "duration": "0:40",
+      "width": 720,
+      "height": 1280,
+      "tile": "tall",
+      "focus": 50,
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Kinetic type",
+        "Diagram"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "720 x 1280, 30 fps, 40 s"
+        },
+        {
+          "label": "Tempo",
+          "value": "92.3 BPM, a layer every 5 beats"
+        },
+        {
+          "label": "Stack",
+          "value": "Canvas 2D, Playwright, Python, FFmpeg"
+        }
+      ],
+      "run": "python render.py",
+      "poster": "posters/strategy-pyramid-reel.webp",
+      "video": "videos/strategy-pyramid-reel.mp4",
+      "preview": "videos/strategy-pyramid-reel-preview.mp4",
+      "code": {
+        "src": "code/strategy-pyramid-reel/main.js",
+        "filename": "main.js",
+        "language": "javascript"
+      },
+      "fps": 30
+    },
+    {
+      "id": "shoresh-promo",
+      "title": "Shoresh",
+      "subtitle": "Hebrew from the Root",
+      "year": 2026,
+      "blurb": "A Hebrew learning app in kinetic type, with a drop on the first headline word.",
+      "duration": "0:10",
+      "width": 720,
+      "height": 1280,
+      "tile": "tall",
+      "focus": 50,
+      "tags": [
+        "HTML",
+        "CSS",
+        "Playwright",
+        "Python"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "720 x 1280, 60 fps, 10 s"
+        },
+        {
+          "label": "Tempo",
+          "value": "134 BPM, five 4-beat bars"
+        },
+        {
+          "label": "Stack",
+          "value": "HTML, CSS, Playwright, NumPy, SciPy, FFmpeg"
+        }
+      ],
+      "run": "python audio_features.py music.mp3 && python build.py && python render.py --video out/shoresh_promo.mp4 --audio out/shoresh_music.wav",
+      "poster": "posters/shoresh-promo.webp",
+      "video": "videos/shoresh-promo.mp4",
+      "preview": "videos/shoresh-promo-preview.mp4",
+      "code": {
+        "src": "code/shoresh-promo/promo.src.html",
+        "filename": "promo.src.html",
+        "language": "html"
+      },
+      "fps": 60
+    },
+    {
       "id": "theory-gambit-editorial",
       "title": "Theory Gambit",
       "subtitle": "The Editorial Cut",

@@ -1,6 +1,53 @@
 {
   "films": [
     {
+      "id": "lamplit-key-promo",
+      "title": "Lamplit Key",
+      "subtitle": "Ghost Protocol, Keyed in Morse",
+      "year": 2026,
+      "blurb": "An in-game spy call: Wren keys GHOST PROTOCOL in Morse, the operative answers SHADOW ACTIVE, then the glass shatters into ten levels of story and re-forms as the title. Picture, Morse and a 240 BPM psytrance score all read from one cue sheet.",
+      "duration": "0:30",
+      "width": 720,
+      "height": 1280,
+      "tile": "tall",
+      "focus": 50,
+      "tags": [
+        "Python",
+        "Kinetic type",
+        "Morse",
+        "Game promo",
+        "Synthesized score"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "720 x 1280, 30 fps, 30 s"
+        },
+        {
+          "label": "Tempo",
+          "value": "240 BPM, 1 bar = 1 s, every cut on a beat"
+        },
+        {
+          "label": "Stack",
+          "value": "numpy, OpenCV, Pillow, SciPy, ffmpeg"
+        },
+        {
+          "label": "Audio",
+          "value": "Synthesized score plus the game's own samples"
+        }
+      ],
+      "run": "python3 src/score.py && python3 src/render.py --video out/lamplit_promo_30s_720x1280.mp4",
+      "poster": "posters/lamplit-key-promo.webp",
+      "video": "videos/lamplit-key-promo.mp4",
+      "preview": "videos/lamplit-key-promo-preview.mp4",
+      "code": {
+        "src": "code/lamplit-key-promo/src/cues.py",
+        "filename": "cues.py",
+        "language": "python"
+      },
+      "fps": 30
+    },
+    {
       "id": "atelier-aura-reel",
       "title": "Atelier Aura",
       "subtitle": "Brands, Set in Motion",
